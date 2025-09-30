@@ -5,12 +5,12 @@ sealed class AuthEvent {}
 
 final class AuthSignUp extends AuthEvent {
   final String email;
-  final String passWord;
+  final String password;
   final String name;
 
   AuthSignUp({
     required this.email,
-    required this.passWord,
+    required this.password,
     required this.name,
   });
 }

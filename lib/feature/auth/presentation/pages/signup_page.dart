@@ -70,7 +70,7 @@ class _SignupPageState extends State<SignupPage> {
                     if (formKey.currentState!.validate()) {
                       context.read<AuthBloc>().add(AuthSignUp(
                           email: emailController.text.trim(),
-                          passWord: passwordController.text.trim(),
+                          password: passwordController.text.trim(),
                           name: nameController.text.trim()));
                     }
                   },
