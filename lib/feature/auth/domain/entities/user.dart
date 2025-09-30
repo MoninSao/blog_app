@@ -3,5 +3,9 @@ class User {
   final String email;
   final String name;
 
-  User({required this.id, required this.email, required this.name});
+  User({
+    required this.id,
+    required this.email,
+    required this.name,
+  });
 }
