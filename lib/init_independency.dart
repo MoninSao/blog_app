@@ -1,0 +1,45 @@
+import 'package:blog_app/core/secrets/app_secrets.dart';
+import 'package:blog_app/feature/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:blog_app/feature/auth/data/repositories/auth_repository_impl.dart';
+import 'package:blog_app/feature/auth/domain/repository/auth_repository.dart';
+import 'package:blog_app/feature/auth/domain/usecases/user_sign_up.dart';
+import 'package:blog_app/feature/auth/presentation/bloc/auth_bloc.dart';
+import 'package:get_it/get_it.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+final servicelocator = GetIt.instance;
+
+Future<void> initDependencies() async {
+  _initAuth();
+  final supabase = await Supabase.initialize(
+    url: AppSecrets.supabaseUrl,
+    anonKey: AppSecrets.supabaseAnnonKey,
+  );
+  servicelocator.registerLazySingleton<SupabaseClient>(() => supabase.client);
+}
+
+void _initAuth() {
+  servicelocator.registerFactory<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(
+      servicelocator(),
+    ),
+  );
+
+  servicelocator.registerFactory<AuthRepository>(
+    () => AuthRepositoryImpl(
+      servicelocator(),
+    ),
+  );
+
+  servicelocator.registerFactory(
+    () => UserSignUp(
+      servicelocator(),
+    ),
+  );
+
+  servicelocator.registerLazySingleton(
+    () => AuthBloc(
+      userSignUp: servicelocator(),
+    ),
+  );
+}
